@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Nexumira × Allseas</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Silkscreen&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--k:#0B1411;--s:#14241D;--ln:#2C3E35;--ink:#F7F9F2;--dim:#B5C2BA;--g:#C8F773;--f:#2F6B4B;--sg:#E8EEDF;--pp:#FFFFFF;--soft:#4B5D53}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--k)}
+body{color:var(--ink);font:16px/1.55 "DM Sans",system-ui,sans-serif;overflow-x:clip}
+button{font:inherit;cursor:pointer}
+button:focus-visible,a:focus-visible{outline:3px solid var(--g);outline-offset:2px}
+h1,h2,h3,p{margin:0}
+img{max-width:100%}
+
+/* Película */
+#film{min-height:100svh;display:flex;flex-direction:column;align-items:center;background:radial-gradient(120% 70% at 50% 40%,#16291F 0,var(--k) 70%);color-scheme:dark;padding:0 16px 14px}
+.top{width:100%;max-width:520px;display:flex;align-items:center;justify-content:space-between;gap:12px;height:56px}
+.top .lg{display:flex;align-items:center;gap:10px}
+.top img{height:20px;width:auto}
+.top img.as{height:28px}
+.top .x{color:var(--g);font-weight:700}
+.top small{font-size:13px;color:var(--dim)}
+.frame{position:relative;height:min(calc(100svh - 236px),calc((100vw - 32px)*16/9),980px);aspect-ratio:9/16;border-radius:20px;overflow:hidden;box-shadow:0 0 0 1px var(--ln),0 30px 80px -20px #000}
+#cv{display:block;width:100%;height:100%;image-rendering:pixelated;image-rendering:crisp-edges;background:var(--k);cursor:pointer}
+.cap{width:100%;max-width:520px;min-height:64px;padding:12px 2px 0}
+.cap b{display:block;font:700 13px "DM Sans",sans-serif;color:var(--g)}
+.cap p{font-size:clamp(17px,4.6vw,21px);line-height:1.2;font-weight:600}
+.bar{position:absolute;left:0;right:0;top:0;height:4px;background:rgba(247,249,242,.12)}
+.bar i{display:block;height:100%;width:0;background:var(--g)}
+.ctl{width:100%;max-width:520px;display:flex;gap:8px;align-items:center;margin-top:10px}
+.ctl .b{flex:none;width:44px;height:44px;border-radius:50%;border:0;background:var(--g);color:var(--k);display:grid;place-items:center}
+.ctl .b.o{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ln)}
+.ctl svg{width:18px;height:18px;fill:currentColor}
+.acts{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1;padding:2px}
+.acts::-webkit-scrollbar{display:none}
+.acts button{flex:none;height:44px;padding:0 14px;border-radius:22px;border:0;background:var(--s);color:var(--dim);font-size:14px;font-weight:600}
+.acts button.on{background:var(--ink);color:var(--k)}
+.go{margin-top:10px;color:var(--dim);font-size:14px;text-decoration:none;display:inline-flex;align-items:center;gap:6px;min-height:44px}
+.go:hover{color:var(--g)}
+
+/* Repositorio */
+#repo{background:var(--pp);color:#0B1411;color-scheme:light}
+.band{padding-block:clamp(36px,6vw,72px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.w{max-width:760px;margin:0 auto}
+.eb{font-weight:700;color:var(--f);font-size:15px}
+h2{font-size:clamp(32px,8vw,48px);line-height:1.05;letter-spacing:-.02em;font-weight:700;margin:8px 0 14px}
+h3{font-size:22px;line-height:1.15;font-weight:700}
+.lead{font-size:18px;color:var(--soft);max-width:60ch}
+.note{font-size:13px;color:var(--soft);margin-top:12px}
+.hero{background:var(--k);color:var(--ink);text-align:center}
+.hero .chip{display:inline-flex;align-items:center;gap:14px;padding:14px 22px;border-radius:18px;background:var(--s)}
+.hero .chip img{height:22px;width:auto}.hero .chip img.as{height:34px}
+.hero .chip span{color:var(--g);font-weight:700;font-size:20px}
+.hero h2{color:var(--ink);margin-top:26px}
+.hero .lead{color:var(--dim);margin:0 auto}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:28px;text-align:left}
+.stats div{background:var(--s);border-radius:16px;padding:16px}
+.stats b{display:block;font-size:clamp(24px,6vw,34px);line-height:1;color:var(--g)}
+.stats span{font-size:13px;color:var(--dim);display:block;margin-top:6px}
+
+.rp{margin-top:24px;border:1.5px solid #D5DDD0;border-radius:18px;overflow:hidden}
+.rh{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;padding:14px 16px;background:var(--sg);border-bottom:1.5px solid #D5DDD0}
+.rh .nm{font-weight:700}
+.rh .br{font-size:13px;font-weight:600;background:var(--k);color:var(--g);padding:4px 10px;border-radius:12px}
+.rh .ad{margin-left:auto;font-size:14px;font-weight:600;color:var(--f)}
+.fd{border-top:1.5px solid #E4EADF}
+.fd:first-of-type{border-top:0}
+.fh{display:flex;align-items:center;gap:10px;padding:14px 16px 8px;font-weight:700;font-size:16px}
+.fh svg{width:18px;height:18px;flex:none;fill:var(--f)}
+.fh em{font-style:normal;font-weight:500;color:var(--soft);font-size:14px;margin-left:auto}
+.ln{display:grid;grid-template-columns:22px minmax(0,1fr);gap:4px 6px;padding:7px 16px 7px 14px;font-size:15px;line-height:1.4}
+.ln i{font-style:normal;font-weight:700;color:#9AA89F;text-align:center}
+.ln.add{background:#F0FADC}
+.ln.add i{color:var(--f)}
+.ln small{grid-column:2;font-size:13px;color:var(--soft)}
+.ln.add small{color:var(--f);font-weight:600}
+.fd>div:last-child{margin-bottom:10px}
+
+.up{display:grid;gap:10px;margin-top:24px}
+.up div{display:grid;grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);align-items:center;gap:8px;border-radius:16px;background:var(--sg);padding:14px}
+.up p{font-size:15px;line-height:1.3}
+.up .no{color:var(--soft);text-decoration:line-through;text-decoration-color:#D97757}
+.up .si{font-weight:700}
+.up svg{width:22px;height:22px;fill:var(--f);justify-self:center}
+
+.ses{display:flex;height:64px;border-radius:14px;overflow:hidden;margin-top:22px}
+.ses div{display:flex;flex-direction:column;justify-content:center;padding:0 10px;font-size:13px;line-height:1.2;overflow:hidden}
+.ses b{font-size:17px}
+.paths{display:grid;gap:10px;margin-top:22px}
+.paths div{border-radius:16px;padding:18px;background:var(--k);color:var(--ink)}
+.paths b{display:block;font-size:30px;line-height:1;color:var(--g)}
+.paths h3{margin:10px 0 4px;font-size:19px}
+.paths p{color:var(--dim);font-size:15px}
+
+.ft{background:var(--k);color:var(--dim);text-align:center;font-size:14px}
+.ft .lg{display:flex;justify-content:center;align-items:center;gap:14px;margin-bottom:14px}
+.ft img{height:20px;width:auto}.ft img.as{height:30px}
+.ft span{color:var(--g);font-weight:700}
+.ft a{color:var(--ink)}
+
+@media(min-width:700px){.paths{grid-template-columns:repeat(3,minmax(0,1fr))}.up div{padding:16px 20px}}
+@media(max-width:380px){.stats{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+
+<section id="film" aria-label="Película en pixel art">
+  <div class="top">
+    <div class="lg"><img src="assets/nexumira.png" alt="Nexumira"><span class="x">×</span><img class="as" src="assets/allseas.png" alt="AllSeas"></div>
+    <small id="clock">0:00</small>
+  </div>
+  <div class="frame">
+    <canvas id="cv" width="180" height="320" role="img" aria-label="Animación en pixel art: Claude, la presentación, el acuerdo, las clases y el equipo certificado"></canvas>
+    <div class="bar"><i id="pg"></i></div>
+  </div>
+  <div class="cap" aria-live="polite"><b id="ck">Acto 1</b><p id="ct">Todo empieza con Claude</p></div>
+  <div class="ctl">
+    <button class="b" id="pp" aria-label="Pausar"><svg viewBox="0 0 24 24"><path id="ppi" d="M6 4h4v16H6zM14 4h4v16h-4z"/></svg></button>
+    <button class="b o" id="rs" aria-label="Volver a empezar"><svg viewBox="0 0 24 24"><path d="M12 5V1L7 6l5 5V7a5 5 0 1 1-5 5H5a7 7 0 1 0 7-7z"/></svg></button>
+    <div class="acts" id="acts"></div>
+  </div>
+  <a class="go" href="#repo">Ver el repositorio <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><path d="M11 4h2v12l5-5 1.4 1.4L12 20l-7.4-7.6L6 11l5 5z"/></svg></a>
+</section>
+
+<main id="repo">
+  <section class="band hero">
+    <div class="w">
+      <div class="chip"><img src="assets/nexumira.png" alt="Nexumira"><span>×</span><img class="as" src="assets/allseas.png" alt="AllSeas"></div>
+      <h2>Lo que Allseas ya hace, y lo que Nexumira le suma</h2>
+      <p class="lead">Allseas exporta camarón ecuatoriano con calidad, logística y relaciones de largo plazo. Nexumira suma a Claude en cada área, con el contexto de Allseas y un método de trabajo.</p>
+      <div class="stats">
+        <div><b>200</b><span>contenedores al año, capacidad prevista de la nueva planta</span></div>
+        <div><b>3</b><span>formas de congelado: bloque, IQF y salmuera</span></div>
+        <div><b>3</b><span>términos de entrega: FOB, CIF y DDP</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="w">
+      <p class="eb">El repositorio</p>
+      <h2>Cada área, con lo que ya existe y lo que se agrega</h2>
+      <p class="lead">Las líneas grises son lo que Allseas hace hoy. Las líneas verdes con + son lo que suma la mentoría con Claude.</p>
+      <div class="rp">
+        <div class="rh"><span class="nm">allseas / operación</span><span class="br">rama nexumira-claude</span><span class="ad" id="adds"></span></div>
+        <div id="tree"></div>
+      </div>
+      <p class="note">Datos de Allseas tomados de allseasexport.com. Las adiciones son la propuesta de Nexumira; el alcance final se acuerda con Allseas.</p>
+    </div>
+  </section>
+
+  <section class="band" style="background:#F6F9F1">
+    <div class="w">
+      <p class="eb">El upgrade</p>
+      <h2>Claude solo no basta. Con Nexumira, sí trabaja para Allseas</h2>
+      <div class="up" id="up"></div>
+      <p class="note">Claude se enfoca en tareas concretas, se equivoca y se sesga mucho menos, y cada respuesta se puede comprobar. La decisión final siempre es del equipo.</p>
+    </div>
+  </section>
+
+  <section class="band">
+    <div class="w">
+      <p class="eb">Las clases</p>
+      <h2>Cada sesión dura dos horas, con 50 minutos de práctica</h2>
+      <div class="ses" id="ses"></div>
+      <div class="paths" id="paths"></div>
+    </div>
+  </section>
+
+  <footer class="band ft">
+    <div class="lg"><img src="assets/nexumira.png" alt="Nexumira"><span>×</span><img class="as" src="assets/allseas.png" alt="AllSeas"></div>
+    <p>Propuesta de Nexumira para Allseas · diciembre de 2026</p>
+    <p class="note" style="color:var(--dim)">La película es ilustrativa. Sitio de Allseas: <a href="https://www.allseasexport.com">allseasexport.com</a></p>
+  </footer>
+</main>
+
+<script>
+{
+/* ---------- Contenido del repositorio ---------- */
+const TREE=[
+ ['producto','Camarón y presentaciones',[
+  [0,'Camarón Litopenaeus vannamei: entero, colas y valor agregado'],
+  [0,'Congelado en bloque, IQF y salmuera; cocido, semicocido o crudo'],
+  [0,'Cortes, empaques y especificaciones a medida'],
+  [1,'Respuestas a clientes con el catálogo y las fichas como contexto','Projects']]],
+ ['calidad','Calidad y trazabilidad',[
+  [0,'Plantas registradas ante la FDA, bajo normas GMP'],
+  [0,'Control de calidad riguroso y trazabilidad completa'],
+  [1,'Revisión de reportes con la fuente citada en cada dato','Verificación'],
+  [1,'Aviso cuando falta un dato, en vez de suponerlo','Verificación']]],
+ ['comercial-y-costos','Comercial y costos',[
+  [0,'Condiciones de pago competitivas para socios estratégicos'],
+  [0,'Relaciones de largo plazo, con transparencia'],
+  [1,'Comparar órdenes de compra y marcar diferencias de costo','Información'],
+  [1,'Biblioteca de prompts del área, con guía de uso','Prompts']]],
+ ['planificacion-y-empaque','Planificación y empaque',[
+  [0,'Producción estable y disponibilidad todo el año'],
+  [1,'Registros incompletos ordenados por fecha de entrega','Monday'],
+  [1,'Fechas críticas primero en el calendario','Calendario']]],
+ ['produccion-y-exportaciones','Producción y exportaciones',[
+  [0,'Términos FOB, CIF y DDP según el mercado'],
+  [0,'Fletes competitivos y gestión aduanera con socios internacionales'],
+  [0,'Nueva planta prevista para mediados o finales de 2026'],
+  [1,'Revisar qué documentos faltan y redactar el aviso','Skills'],
+  [1,'Avances y retrasos de órdenes resumidos desde Monday','Conectores']]],
+ ['administracion-y-gerencia','Administración y gerencia',[
+  [0,'Exportador directo desde Ecuador'],
+  [1,'Actas convertidas en acuerdos, responsables y plazos','Información'],
+  [1,'Agente que resume pendientes y alertas','Agentes']]]
+];
+const UP=[['No conoce Allseas','Contexto de Allseas'],['Cada persona lo usa distinto','Skills a medida'],['No ve sus sistemas','Conectores y APIs'],['Si le falta un dato, puede suponer','Verificación integrada']];
+const SES=[['Conceptos',25,'#1B3026','#F7F9F2'],['Demostración',30,'#2F6B4B','#F7F9F2'],['Práctica',50,'#C8F773','#0B1411'],['Revisión',15,'#E8EEDF','#0B1411']];
+const PATHS=[['16 h','Claude en el trabajo diario','8 sesiones en 2 semanas. Autonomía individual y biblioteca inicial de prompts.'],['24 h','Claude para equipos y procesos','12 sesiones en 3 semanas. Hasta 4 ejercicios o prototipos, una Skill y un agente de ejemplo.'],['10 h','Automatización a medida','5 sesiones de formación en 2 semanas y una primera automatización en marcha.']];
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fold='<svg viewBox="0 0 24 24"><path d="M3 5h7l2 2h9v12H3z"/></svg>';
+let nAdd=0;
+document.getElementById('tree').innerHTML=TREE.map(([d,n,ls])=>`<div class="fd"><div class="fh">${fold}${esc(d)}/<em>${esc(n)}</em></div><div>${ls.map(([a,t,tag])=>{if(a)nAdd++;return `<div class="ln${a?' add':''}"><i>${a?'+':'·'}</i><span>${esc(t)}</span>${tag?`<small>${esc(tag)}</small>`:''}</div>`}).join('')}</div></div>`).join('');
+document.getElementById('adds').textContent=`+${nAdd} adiciones`;
+const arr='<svg viewBox="0 0 24 24"><path d="M4 11h12l-5-5 1.4-1.4L20 12l-7.6 7.4L11 18l5-5H4z"/></svg>';
+document.getElementById('up').innerHTML=UP.map(([a,b])=>`<div><p class="no">${esc(a)}</p>${arr}<p class="si">${esc(b)}</p></div>`).join('');
+document.getElementById('ses').innerHTML=SES.map(([n,m,bg,c])=>`<div style="width:${m/120*100}%;background:${bg};color:${c}"><b>${m}′</b>${esc(n)}</div>`).join('');
+document.getElementById('paths').innerHTML=PATHS.map(([h,t,p])=>`<div><b>${h}</b><h3>${esc(t)}</h3><p>${esc(p)}</p></div>`).join('');
+
+/* ---------- Motor pixel ---------- */
+const cv=document.getElementById('cv'),x=cv.getContext('2d'),W=180,H=320;
+x.imageSmoothingEnabled=false;
+const K='#0B1411',C='#D97757',G='#C8F773',L='#F7F9F2',F='#2F6B4B',S='#14241D',SG='#E8EEDF',WH='#FFFFFF';
+const R=(c,a,b,w,h)=>{x.fillStyle=c;x.fillRect(Math.round(a),Math.round(b),Math.round(w),Math.round(h))};
+const cl=(v,a=0,b=1)=>Math.max(a,Math.min(b,v));
+const E=t=>1-(1-cl(t))**3;
+const lerp=(a,b,t)=>a+(b-a)*t;
+const rng=s=>()=>{s=(s*16807)%2147483647;return (s-1)/2147483646};
+const T=(s,a,b,c,al='left')=>{x.font='8px Silkscreen, monospace';x.textBaseline='top';x.textAlign=al;x.fillStyle=c;x.fillText(s,Math.round(a),Math.round(b))};
+const box=(c,a,b,w,h)=>{R(c,a+1,b,w-2,h);R(c,a,b+1,w,h-2)};
+const alpha=(a,f)=>{x.globalAlpha=cl(a);f();x.globalAlpha=1};
+
+const img={},cache={};
+const load=(k,s)=>new Promise(r=>{const i=new Image();i.onload=i.onerror=()=>r();i.src=s;img[k]=i});
+function pre(k,w,h,crop){const key=k+w+'x'+h+(crop?'c':'');if(cache[key])return cache[key];const i=img[k],c=document.createElement('canvas');c.width=w;c.height=h;const g=c.getContext('2d');g.imageSmoothingQuality='high';if(i&&i.naturalWidth){if(crop)g.drawImage(i,0,0,215,215,0,0,w,h);else g.drawImage(i,0,0,w,h)}return cache[key]=c}
+const NX=(w)=>pre('nx',w,Math.round(w*215/980));
+const NI=(n)=>pre('nx',n,n,1);
+const AS=(w)=>pre('as',w,Math.round(w*475/1280));
+const draw=(c,a,b)=>x.drawImage(c,Math.round(a),Math.round(b));
+
+/* Claude pixel: normal y con upgrade (visor + gorra con la N) */
+const MB=['.##########.','.##########.','.#e######e#.','.#e######e#.','############','############','.##########.','.##########.','.#.#....#.#.','.#.#....#.#.'];
+const NB=['#...#','##..#','#.#.#','#..##','#...#'];
+function bot(cx,by,s,o={}){
+ const x0=cx-6*s,y0=by-10*s;
+ MB.forEach((row,j)=>{for(let i=0;i<12;i++){const ch=row[i];if(ch=='.')continue;
+  if(o.step&&j>=8&&((i<6)==(o.step>0)))continue;
+  R(ch=='e'?(o.blink?C:K):C,x0+i*s,y0+j*s,s,s)}});
+ if(o.up){R(K,x0+2*s,y0+2*s,8*s,2*s);R(G,x0+3*s,y0+2*s,s,2*s);R(G,x0+8*s,y0+2*s,s,2*s);R(G,x0+5*s,y0+6*s,2*s,s)}
+ if(o.cap!=null){const cy=y0-3*s+o.cap;R(G,x0+s,cy,10*s,3*s);R(G,x0+8*s,cy+2*s,5*s,s);
+  const q=Math.max(1,Math.floor(s/2)),nx=x0+6*s-q*2.5,ny=cy+1.5*s-q*2.5;
+  NB.forEach((rw,j)=>[...rw].forEach((ch,i)=>{if(ch=='#')R(K,nx+i*q,ny+j*q,q,q)}))}
+}
+const UPB=(cx,by,s,t,ex={})=>bot(cx,by+(Math.sin(t*4)>0?0:-Math.max(1,s/2)),s,{up:1,cap:0,...ex});
+
+/* Personas pixel */
+const P={
+ cris:{top:'#1E4FA3',lap:'#163C80',shirt:WH,pants:'#1A3E86',shoes:WH,skin:'#C99470',hair:'#2B1E16'},
+};
+const SK=['#F1C9A5','#E0AC84','#C99470','#A8724E','#7C5034'],HR=['#2B1E16','#5B3A22','#14110F','#8A5A2B','#C9A15A','#3B2A22'],TP=['#D97757','#2F6B4B','#4A8FE0','#E8B84A','#9A6BD0','#E05A7A','#3FA16B','#F7F9F2','#5A6B78','#C8F773'],PN=['#1B2430','#3A3F46','#2C3E35','#4B3A2A','#1A3E86'];
+function mk(n,seed){const r=rng(seed),a=[];for(let i=0;i<n;i++){const t=TP[Math.floor(r()*TP.length)];a.push({top:t,shirt:null,pants:PN[Math.floor(r()*PN.length)],shoes:r()>.5?'#F7F9F2':'#20262C',skin:SK[Math.floor(r()*SK.length)],hair:HR[Math.floor(r()*HR.length)],long:r()>.55,ph:r()*6})}return a}
+const AUD=mk(4,7),CROWD=mk(15,42),PRAC=mk(3,99);
+function guy(px,py,k,p,o={}){
+ const r=(c,a,b,w,h)=>R(c,px+a*k,py+b*k,w*k,h*k);
+ const w=o.walk!=null?(Math.floor(o.walk*8)%2?1:-1):0,pose=o.pose||'down';
+ r(p.pants,-3,-10,2,8-(w>0?1:0));r(p.pants,1,-10,2,8-(w<0?1:0));
+ r(p.shoes,-4+(w>0?-1:0),-2-(w>0?1:0),3,2);r(p.shoes,1+(w<0?1:0),-2-(w<0?1:0),3,2);
+ r(p.top,-4,-20,8,10);
+ if(!o.back&&p.shirt){r(p.shirt,-1,-20,2,6);if(p.lap){r(p.lap,-2,-20,1,5);r(p.lap,1,-20,1,5)}}
+ const arm=(s,kind)=>{const a=s<0?-6:4;
+  if(kind=='down'){r(p.top,a,-20,2,8);r(p.skin,a,-12,2,2)}
+  else if(kind=='up'){r(p.top,a,-28,2,8);r(p.skin,a,-30,2,2)}
+  else if(kind=='point'){r(p.top,a,-20,2,3);r(p.top,a+s,-22,2,3);r(p.top,a+2*s,-24,2,3);r(p.skin,a+3*s,-26,2,2)}
+  else if(kind=='talk'){r(p.top,a,-20,2,5);r(p.top,s>0?a:a-2,-16,4,2);r(p.skin,s>0?a+4:a-4,-17,2,2)}};
+ const M={up:['up','up'],pointL:['point','down'],pointR:['down','point'],talk:['down','talk'],hand:['down','up'],down:['down','down']}[pose];
+ arm(-1,M[0]);arm(1,M[1]);
+ if(o.cert){r(WH,4,-36,7,5);r(G,5,-35,2,1);r('#9AA89F',5,-33,5,1)}
+ r(p.skin,-3,-27,6,7);r(p.hair,-3,-28,6,2);
+ if(p.long){r(p.hair,-4,-27,1,7);r(p.hair,3,-27,1,7)}
+ if(o.back){r(p.hair,-3,-27,6,6)}
+ else{r(p.hair,-3,-27,1,3);r(p.hair,2,-27,1,2);
+  if(o.blink){r('#3A2A20',-2,-24,2,1);r('#3A2A20',1,-24,2,1)}else{r(K,-2,-25,1,2);r(K,1,-25,1,2)}
+  if(o.happy){r('#7A2B22',-2,-22,4,1);r('#7A2B22',-1,-21,2,1)}else r('#8A4A3A',-1,-22,2,1)}
+}
+
+/* Fondos */
+const ST=(()=>{const r=rng(3);return Array.from({length:60},()=>[r()*W,r()*H,r()*6])})();
+function stars(t,c=L){ST.forEach(([a,b,p])=>{const v=Math.sin(t*2+p);if(v>-.2)R(v>.7?c:'#2C3E35',a,b,1,1)})}
+function bands(c1,c2,y0,y1,n=10){const h=(y1-y0)/n,a=hex(c1),b=hex(c2);for(let i=0;i<n;i++){const t=i/(n-1);R(`rgb(${a.map((v,j)=>Math.round(lerp(v,b[j],t))).join()})`,0,y0+i*h,W,h+1)}}
+const hex=h=>[1,3,5].map(i=>parseInt(h.slice(i,i+2),16));
+const CONF=(()=>{const r=rng(11),cs=[G,C,L,'#4A8FE0','#E8B84A','#9FD3F5'];return Array.from({length:90},()=>({x:r()*W,v:20+r()*40,s:r()*6,c:cs[Math.floor(r()*cs.length)],w:r()>.5?2:1}))})();
+function confetti(t,a=1){CONF.forEach(p=>{const y=((p.v*t+p.s*60)%(H+20))-10,xx=p.x+Math.sin(t*3+p.s)*6;alpha(a,()=>R(p.c,xx,y,p.w,Math.sin(t*8+p.s)>0?2:1))})}
+function spark(cx,cy,n,c){R(c,cx-n,cy,2*n+1,1);R(c,cx,cy-n,1,2*n+1)}
+function scan(){for(let y=0;y<H;y+=3)R('rgba(0,0,0,.16)',0,y,W,1)}
+
+/* ---------- Escenas ---------- */
+const CELLS=(()=>{const r=rng(5),s=5,a=[];MB.forEach((row,j)=>{for(let i=0;i<12;i++)if(row[i]!='.')a.push({i,j,e:row[i]=='e',sx:r()*W,sy:r()*H,d:r()*.9})});return a})();
+
+function s0(t){
+ R(K,0,0,W,H);stars(t);
+ for(let i=0;i<6;i++){const y=210+i*i*4;R('#1A3027',0,y,W,1)}
+ for(let i=-4;i<=4;i++){for(let y=210;y<H;y+=2){R('#16291F',90+i*(y-200)*.35,y,1,1)}}
+ const s=5,cx=90,by=190;
+ if(t<2.3){CELLS.forEach(c=>{const p=E((t-c.d)/1.3);R(c.e?K:C,lerp(c.sx,cx-6*s+c.i*s,p),lerp(c.sy,by-10*s+c.j*s,p),s,s)})}
+ else{
+  const up=t>3.6,cap=t>3?-(1-E((t-3)/.6))*150:null,b=Math.sin(t*4)>0?0:-2;
+  bot(cx,by+b,s,{up,cap,blink:!up&&(t%2.2)<.12});
+  if(t>3.6&&t<4.4){const k=(t-3.6)/.8,rr=10+k*70;for(let a=0;a<16;a++){const an=a/16*Math.PI*2;alpha(1-k,()=>R(a%2?G:L,cx+Math.cos(an)*rr,by-30+Math.sin(an)*rr,2,2))}}
+ }
+ if(t>4.6){alpha((t-4.6)/.6,()=>{draw(NX(120),30,230);T('×',90,262,G,'center');draw(AS(76),52,274)})}
+}
+function slide(i,ox,oy,t){
+ if(i==0){R(K,ox,oy,152,86);T('CLAUDE',ox+8,oy+10,L);T('APLICADO A',ox+8,oy+22,L);T('ALLSEAS',ox+8,oy+34,G);R(G,ox+8,oy+50,26,2);UPB(ox+124,oy+76,2,t)}
+ else if(i==1){R(SG,ox,oy,152,86);T('PROMPTS',ox+8,oy+8,F);['CONTEXTO','TAREA','FORMATO','CRITERIO'].forEach((n,j)=>{R(WH,ox+8,oy+22+j*15,136,12);R(j==3?G:F,ox+8,oy+22+j*15,3,12);T(n,ox+15,oy+24+j*15,K)})}
+ else if(i==2){R(K,ox,oy,152,86);T('MONDAY',ox+8,oy+8,L);for(let j=0;j<6;j++){const h=12+((j*37)%40)+Math.sin(t*3+j)*3;R(j==4?G:'#2F6B4B',ox+12+j*22,oy+78-h,14,h)}}
+ else{R(G,ox,oy,152,86);T('CLAUDE',ox+8,oy+12,K);T('PROPONE.',ox+8,oy+24,K);T('TU EQUIPO',ox+8,oy+44,F);T('DECIDE.',ox+8,oy+56,F)}
+}
+function s1(t){
+ R(S,0,0,W,186);for(let y=10;y<186;y+=24)R('#17291F',0,y,W,1);
+ R('#1B2E25',0,186,W,H-186);for(let y=192;y<H;y+=10)R('#20372C',0,y,W,1);
+ R('#27402F',0,182,W,4);
+ R('#2C3E35',86,0,8,6);R(L,84,6,12,2);
+ alpha(.06,()=>{x.fillStyle=L;x.beginPath();x.moveTo(90,8);x.lineTo(14,130);x.lineTo(166,130);x.fill()});
+ R('#060A08',12,38,156,92);const si=Math.floor(t/3)%4;slide(si,14,40,t);if((t%3)<.08)R(L,14,40,152,86);
+ R('#060A08',88,130,4,10);
+ R('#5A3B2A',150,168,14,18);R(F,148,150,6,16);R('#3E8A5F',156,146,6,20);R(F,162,154,5,12);
+ const px=t<2.6?lerp(-20,128,t/2.6):128,walk=t<2.6?t:null;
+ let pose='down';if(t>=2.6)pose=(t%3)<1.5?'pointL':'talk';
+ guy(px,236,2,P.cris,{walk,pose,blink:(t%2.7)<.1});
+ if(t>2.8){box(L,62,152,40,16);R(L,92,168,4,3);for(let d=0;d<3;d++)if(Math.floor(t*3)%4>d)R(K,72+d*8,159,3,3)}
+ AUD.forEach((p,i)=>{const ax=24+i*44,nod=Math.sin(t*2.2+p.ph)>.85?2:0;guy(ax,372+nod,3,p,{back:1,pose:(i==2&&t>6.5&&t<8.6)?'hand':'down'});R('#0A110E',ax-17,302,34,20);R('#13211A',ax-17,302,34,2)});
+}
+function s2(t){
+ bands('#2F6B4B',K,0,H,12);
+ for(let i=0;i<5;i++)alpha(.05,()=>{x.fillStyle=G;x.beginPath();x.moveTo(90,-10);x.lineTo(-40+i*65,H);x.lineTo(-20+i*65,H);x.fill()});
+ const m=E(t/.9),lx=lerp(-70,58,m),rx=lerp(250,122,m);
+ const dy=t>1&&t<2.8?Math.round(Math.sin((t-1)*16)*4):0;
+ R('#39424B',rx,146,W-rx+5,28);R('#2E353D',rx,168,W-rx+5,6);R('#BFD8EE',rx-6,144,7,32);
+ R('#E0B48F',rx-30,150+dy,25,20);R('#C9987A',rx-30,166+dy,25,2);
+ R('#1E4FA3',-5,146,lx+5,28);R('#163C80',-5,168,lx+5,6);R(WH,lx,144,7,32);
+ R('#C99470',lx+7,152+dy,28,18);R('#B07E5C',lx+13,158+dy,20,1);R('#B07E5C',lx+13,163+dy,20,1);R('#C99470',lx+20,146+dy,9,7);R('#B07E5C',lx+20,152+dy,9,1);
+ if(t>1){const k=t-1;[[40,120],[140,118],[30,196],[150,200],[90,100],[90,214],[60,90],[124,226]].forEach(([a,b],i)=>{const v=Math.sin(k*6+i);if(v>0)spark(a,b,v>.6?3:1,i%2?G:L)})}
+}
+function s3(t){
+ s2(2.9);
+ R(`rgba(11,20,17,${E(t/.8)*.9})`,0,0,W,H);
+ const lg=NX(120),pop=t<.5?lerp(.6,1,E(t/.5)):1,k=(t<1.3?1:2**((t-1.3)*3.4))*pop,ax=90-47,ay=160;
+ alpha(t/.4,()=>{const aX=ax+13,aY=ay;x.drawImage(lg,Math.round(aX-13*k),Math.round(aY-13*k),Math.round(120*k),Math.round(26*k))});
+ if(t>2.7)R(`rgba(200,247,115,${cl((t-2.7)/.6)})`,0,0,W,H);
+ if(t>3.5)R(`rgba(255,255,255,${cl((t-3.5)/.5)})`,0,0,W,H);
+}
+const CUTS=[
+ ['SESIÓN 1','Prompts: pedir bien para recibir bien',t=>{R(S,0,0,W,H);box(K,12,44,156,232);T('UN BUEN PEDIDO',90,56,L,'center');const cs=[[G,'CONTEXTO'],[SG,'TAREA'],[C,'FORMATO'],['#9FD3F5','CRITERIO'],[L,'VERIFICACIÓN']];cs.forEach(([c,n],i)=>{if(t>.15+i*.22){box(c,24,76+i*36,132,26);T(n,32,85+i*36,K)}});guy(150,310,2,P.cris,{pose:'pointL'})}],
+ ['SESIÓN 2','Información: de varios archivos a un reporte',t=>{R(SG,0,0,W,H);[['PDF','#E0574A',30],['XLS','#3FA16B',78],['DOC','#4A8FE0',126]].forEach(([n,c,a],i)=>{const p=E((t-i*.15)/.9),yy=lerp(50,150,p),xx=lerp(a,84,p);if(p<1){R(WH,xx,yy,26,32);R(c,xx,yy+20,26,10);T(n,xx+3,yy+21,WH)}});UPB(90,206,4,t);if(t>.9){const p=E((t-.9)/.6);box(WH,40,226,100,lerp(10,70,p));for(let j=0;j<4;j++)R(j==1?G:F,52+j*20,286-lerp(0,10+j*9,p),12,lerp(0,10+j*9,p))}}],
+ ['SESIÓN 3','Claude Code: automatizar tareas del equipo',t=>{R('#0E1714',0,0,W,H);box('#060A08',10,44,160,236);R(C,18,52,4,4);R('#E8B84A',26,52,4,4);R('#3FA16B',34,52,4,4);const r=rng(8),cs=[G,'#9FD3F5',C,'#B5C2BA','#E8B84A'],n=Math.floor(t*11);for(let j=0;j<Math.min(n,17);j++){R('#2C3E35',16,66+j*12,8,4);let xx=30+(j%3)*6;const k=1+Math.floor(r()*3);for(let q=0;q<k;q++){const w=10+r()*30;if(xx+w<160)R(cs[Math.floor(r()*5)],xx,66+j*12,w,4);xx+=w+4}}const cy=66+Math.min(n,16)*12;if(Math.floor(t*4)%2)R(L,30,cy,4,6);UPB(146,296,2,t)}],
+ ['SESIÓN 4','Claude: un asistente con el contexto de Allseas',t=>{R(SG,0,0,W,H);R(WH,10,44,160,236);R(F,10,44,160,18);T('CLAUDE',18,49,L);const bs=[[1,56],[0,90],[1,40],[0,110]];let yy=72;bs.forEach(([u,w],i)=>{if(t>i*.35){const lines=Math.ceil(w/40),h=10+lines*8;if(u){box('#DCE6D2',160-w-12,yy,w+12,h);for(let l=0;l<lines;l++)R('#8FA394',160-w-6,yy+6+l*8,Math.min(w,40+((l*13)%20)),3)}else{bot(24,yy+14,1,{up:1,cap:0});box('#F2F5EE',34,yy,w+12,h);for(let l=0;l<lines;l++)R('#4B5D53',40,yy+6+l*8,Math.min(w,40+((l*17)%30)),3)}yy+=h+10}});if(t>1.3&&Math.floor(t*6)%2)R(C,44,yy,3,3)}],
+ ['SESIÓN 5','Monday: qué orden necesita atención',t=>{R(L,0,0,W,H);T('TABLERO DE ÓRDENES',90,52,K,'center');const cols=[['#E8B84A',10],['#4A8FE0',66],['#3FA16B',122]];cols.forEach(([c,a])=>{R('#E4EADF',a,66,48,214);R(c,a,66,48,6)});for(let i=0;i<4;i++){R(WH,14,80+i*30,40,24);R('#C5D0C8',18,86+i*30,26,3)}for(let i=0;i<3;i++){R(WH,70,80+i*30,40,24);R('#C5D0C8',74,86+i*30,26,3)}const p=E((t-.3)/.9),cx=lerp(14,126,p),cy=lerp(200,170,p);R(WH,cx,cy,40,24);R(t>1.1?G:'#E0574A',cx+30,cy+4,6,6);R('#C5D0C8',cx+4,cy+6,22,3);for(let i=0;i<2;i++){R(WH,126,80+i*30,40,24);R(G,156,84+i*30,6,6)}}],
+ ['SESIÓN 6','Calendario: lo crítico se ve primero',t=>{R(S,0,0,W,H);T('DICIEMBRE',90,52,L,'center');for(let j=0;j<5;j++)for(let i=0;i<7;i++){const n=j*7+i+1;if(n>31)continue;const a=14+i*22,b=70+j*26,crit=[9,16,23].includes(n),on=crit&&t>.3+[9,16,23].indexOf(n)*.3;box(on?(Math.floor(t*4)%2?C:G):'#1F352A',a,b,20,22);T(String(n),a+3,b+3,on?K:'#B5C2BA')}UPB(90,270,3,t)}],
+ ['SESIÓN 7','Skills y agentes: enseñar una vez, reutilizar siempre',t=>{R(K,0,0,W,H);stars(t,G);UPB(90,120,4,t);[['ÓRDENES',32],['ACTAS',90],['ALERTAS',148]].forEach(([n,a],i)=>{const p=E((t-.2-i*.2)/.8);if(p>0){const bx=lerp(90,a,p),by=lerp(120,230,p);bot(bx,by,2,{up:1,cap:0,step:Math.floor(t*8)%2?1:-1})}box('#1F352A',a-26,244,52,22);T(n,a,251,p>=1?G:'#B5C2BA','center')})}],
+ ['SESIÓN 8','Práctica: ejercicios con casos de Allseas',t=>{R(S,0,0,W,H);R(L,20,40,140,70);R(F,28,50,60,4);R(C,28,62,90,3);R('#4A8FE0',28,72,70,3);R(G,28,82,50,3);guy(140,170,2,P.cris,{pose:'pointL'});R('#5A3B2A',0,250,W,10);PRAC.forEach((p,i)=>{const a=30+i*60;R('#2B3138',a-14,218,28,20);R(Math.floor(t*3+i)%2?G:'#9FD3F5',a-12,220,24,16);guy(a,330,2.4,p,{back:1})})}]
+];
+const CD=1.8;
+function s4(t){
+ const i=Math.min(CUTS.length-1,Math.floor(t/CD)),tc=t-i*CD,[lab]=CUTS[i];
+ x.save();x.translate(Math.round(-tc*3),0);CUTS[i][2](tc);x.restore();
+ scan();
+ if((tc*7)%1<.12&&tc>.4)R('rgba(247,249,242,.25)',0,Math.floor((tc*97)%H),W,2);
+ box(K,6,10,82,16);R(C,12,16,4,4);T(lab,20,14,L);
+ if(tc<.16)R(`rgba(255,255,255,${1-tc/.16})`,0,0,W,H);
+}
+function cert(y){
+ box(F,15,y,150,110);R(L,18,y+3,144,104);R(G,21,y+6,138,1);
+ T('CERTIFICADO',90,y+12,K,'center');T('CLAUDE APLICADO',90,y+26,F,'center');
+ box(K,24,y+42,132,56);draw(NI(26),34,y+57);T('×',70,y+64,G,'center');draw(AS(70),80,y+57);
+ R(C,140,y+92,14,14);R(C,142,y+90,10,18);R(G,144,y+96,6,6);
+}
+function s5(t){
+ R(K,0,0,W,H);
+ alpha(.09,()=>{x.fillStyle=G;x.beginPath();x.moveTo(0,0);x.lineTo(60,0);x.lineTo(150,H);x.lineTo(70,H);x.fill();x.beginPath();x.moveTo(W,0);x.lineTo(W-60,0);x.lineTo(30,H);x.lineTo(110,H);x.fill()});
+ bands('#16291F','#2F6B4B',210,H,8);
+ confetti(t);
+ const cy=t<1.1?lerp(-130,14,E(t/1.1))+(t>.8?Math.sin((t-.8)*20)*2*(1.1-t):0):14;
+ cert(cy);
+ const rows=[[176,1.5],[226,1.7],[282,1.9]];
+ CROWD.forEach((p,i)=>{const r=Math.floor(i/5),c=i%5,[fy,k]=rows[r],px=18+c*36+(r==1?0:0),j=Math.round(Math.abs(Math.sin(t*5+p.ph))*7);guy(px,fy+40-j,k,p,{pose:'up',cert:1,happy:1,blink:(t+p.ph)%3<.1})});
+}
+function s6(t){
+ s5(9.9);
+ const rr=E(t/.9)*230;x.fillStyle=WH;x.beginPath();x.arc(90,160,rr,0,Math.PI*2);x.fill();
+ if(t>.9){const p=E((t-.9)/.6),h=lerp(10,100,p);alpha(p,()=>{box(K,14,160-h/2-30,152,h);if(p>.8){draw(NX(120),30,104);T('×',90,132,G,'center');draw(AS(84),48,146)}})}
+ if(t>1.8)alpha((t-1.8)/.5,()=>{T('CLAUDE APLICADO',90,214,K,'center');T('A ALLSEAS',90,226,F,'center')});
+ if(t>3){const b=Math.sin(t*5)>0?0:3;R(K,89,262+b,3,12);R(K,85,270+b,11,2);R(K,87,272+b,7,2);R(K,89,274+b,3,2);T('EL REPOSITORIO',90,288,'#4B5D53','center')}
+}
+
+const SC=[
+ ['Inicio',7,s0,t=>t<3?'Todo empieza con Claude':'…y con el upgrade de Nexumira'],
+ ['Presentación',12,s1,t=>t<6?'Hoy: Cristopher presenta a Allseas':'Cinco capacidades para el trabajo diario'],
+ ['Acuerdo',4.2,s2,()=>'Nexumira y Allseas, trabajando juntos'],
+ ['Nexumira',4,s3,()=>'Nexumira'],
+ ['Clases',CUTS.length*CD,s4,t=>CUTS[Math.min(CUTS.length-1,Math.floor(t/CD))][1]],
+ ['Certificación',10,s5,()=>'Equipo Allseas, certificado en Claude'],
+ ['Final',6,s6,()=>'Nexumira × Allseas']
+];
+const TOT=SC.reduce((a,s)=>a+s[1],0);
+const $=id=>document.getElementById(id);
+$('acts').innerHTML=SC.map((s,i)=>`<button id="a${i}" data-i="${i}">${s[0]}</button>`).join('');
+let tm=0,play=!matchMedia('(prefers-reduced-motion: reduce)').matches,last=0,touched=false,ended=false,lastA=-1,lastC='';
+if(!play)tm=SC.slice(0,5).reduce((a,s)=>a+s[1],0)+4;
+function at(t){let a=0;for(let i=0;i<SC.length;i++){if(t<a+SC[i][1]||i==SC.length-1)return [i,t-a];a+=SC[i][1]}}
+function frame(){
+ const [i,lt]=at(Math.min(tm,TOT-.001));
+ x.save();SC[i][2](lt);x.restore();x.globalAlpha=1;
+ $('pg').style.width=(tm/TOT*100)+'%';
+ const sec=Math.floor(tm);$('clock').textContent=`${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}`;
+ if(i!==lastA){lastA=i;document.querySelectorAll('.acts button').forEach((b,j)=>b.classList.toggle('on',j==i));$('a'+i).scrollIntoView({block:'nearest',inline:'nearest'});$('ck').textContent=`Acto ${i+1} · ${SC[i][0]}`}
+ const c=SC[i][3](lt);if(c!==lastC){lastC=c;$('ct').textContent=c}
+}
+function setPlay(v){play=v;$('pp').setAttribute('aria-label',v?'Pausar':'Reproducir');$('ppi').setAttribute('d',v?'M6 4h4v16H6zM14 4h4v16h-4z':'M7 4l13 8-13 8z')}
+function loop(now){
+ const dt=Math.min(.05,(now-last)/1000||0);last=now;
+ if(play){tm+=dt;if(tm>=TOT){tm=TOT;setPlay(false);if(!ended){ended=true;if(!touched)setTimeout(()=>$('repo').scrollIntoView({behavior:'smooth'}),900)}}}
+ frame();requestAnimationFrame(loop);
+}
+$('pp').addEventListener('click',()=>{touched=true;if(tm>=TOT){tm=0;ended=false}setPlay(!play)});
+$('rs').addEventListener('click',()=>{touched=true;tm=0;ended=false;setPlay(true)});
+cv.addEventListener('click',()=>$('pp').click());
+$('acts').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;touched=true;tm=SC.slice(0,+b.dataset.i).reduce((a,s)=>a+s[1],0);ended=false;setPlay(true)});
+addEventListener('keydown',e=>{if(e.target.closest('button,a'))return;if(e.code=='Space'&&$('film').getBoundingClientRect().bottom>0){e.preventDefault();$('pp').click()}});
+addEventListener('wheel',()=>touched=true,{passive:true});addEventListener('touchmove',()=>touched=true,{passive:true});
+setPlay(play);
+const fontReady=document.fonts?document.fonts.load('8px Silkscreen'):Promise.resolve();
+Promise.race([Promise.all([load('nx','assets/nexumira.png'),load('as','assets/allseas.png'),fontReady]),new Promise(r=>setTimeout(r,2500))]).then(()=>{last=performance.now();requestAnimationFrame(loop)});
+}
+</script>
+</body>
+</html>
